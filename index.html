@@ -87,7 +87,7 @@
   "author": { "@type": "Person", "name": "Lindembergue Matos" },
   "publisher": { "@type": "Organization", "name": "Pontão Virtual Publicações" },
   "isbn": "978-65-062795-4-7",
-  "inLanguage": "pt-BR",
+  "inLanguage": ["pt-BR", "en", "es"],
   "url": "https://go.hotmart.com/G107372127F",
   "workExample": {
     "@type": "Book",
@@ -230,6 +230,29 @@
   </symbol>
   <symbol id="ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <!-- bandeiras dos idiomas do livro, em SVG porque o Windows não desenha emoji de bandeira -->
+  <symbol id="flag-br" viewBox="0 0 30 20">
+    <rect width="30" height="20" fill="#009C3B"/>
+    <path d="M15 2.4 27 10 15 17.6 3 10Z" fill="#FFDF00"/>
+    <circle cx="15" cy="10" r="5" fill="#002776"/>
+    <path d="M10.1 9.1c3.1-.8 6.9-.2 9.8 1.9" fill="none" stroke="#fff" stroke-width=".9"/>
+  </symbol>
+  <symbol id="flag-us" viewBox="0 0 30 20">
+    <rect width="30" height="20" fill="#B22234"/>
+    <path d="M0 1.54h30v1.54H0zM0 4.62h30v1.54H0zM0 7.69h30v1.54H0zM0 10.77h30v1.54H0zM0 13.85h30v1.54H0zM0 16.92h30v1.54H0z" fill="#fff"/>
+    <rect width="12" height="10.77" fill="#3C3B6E"/>
+    <g fill="#fff">
+      <circle cx="1.4" cy="1.25" r=".5"/><circle cx="3.7" cy="1.25" r=".5"/><circle cx="6" cy="1.25" r=".5"/><circle cx="8.3" cy="1.25" r=".5"/><circle cx="10.6" cy="1.25" r=".5"/>
+      <circle cx="2.55" cy="3.3" r=".5"/><circle cx="4.85" cy="3.3" r=".5"/><circle cx="7.15" cy="3.3" r=".5"/><circle cx="9.45" cy="3.3" r=".5"/>
+      <circle cx="1.4" cy="5.35" r=".5"/><circle cx="3.7" cy="5.35" r=".5"/><circle cx="6" cy="5.35" r=".5"/><circle cx="8.3" cy="5.35" r=".5"/><circle cx="10.6" cy="5.35" r=".5"/>
+      <circle cx="2.55" cy="7.4" r=".5"/><circle cx="4.85" cy="7.4" r=".5"/><circle cx="7.15" cy="7.4" r=".5"/><circle cx="9.45" cy="7.4" r=".5"/>
+      <circle cx="1.4" cy="9.45" r=".5"/><circle cx="3.7" cy="9.45" r=".5"/><circle cx="6" cy="9.45" r=".5"/><circle cx="8.3" cy="9.45" r=".5"/><circle cx="10.6" cy="9.45" r=".5"/>
+    </g>
+  </symbol>
+  <symbol id="flag-es" viewBox="0 0 30 20">
+    <rect width="30" height="20" fill="#AA151B"/>
+    <rect y="5" width="30" height="10" fill="#F1BF00"/>
   </symbol>
 </svg>
 
@@ -599,6 +622,15 @@
       <p class="eyebrow">Livro do autor</p>
       <h2 class="sect__title sect__title--left">Gestão de Excelência</h2>
       <p class="book__sub">Metodologia <span class="adviser">ADVISER</span>, Sistema Integrado de Excelência Empresarial</p>
+
+      <div class="book__langs">
+        <p class="book__langs-tag">Em três idiomas</p>
+        <ul>
+          <li><svg class="flag" aria-hidden="true"><use href="#flag-br"/></svg> Português</li>
+          <li><svg class="flag" aria-hidden="true"><use href="#flag-us"/></svg> Inglês</li>
+          <li><svg class="flag" aria-hidden="true"><use href="#flag-es"/></svg> Espanhol</li>
+        </ul>
+      </div>
 
       <p>O escopo da obra é disponibilizar para empresários, administradores, estudiosos e demais profissionais da área uma importante ferramenta para o sucesso empresarial: a Metodologia <span class="adviser">ADVISER</span>, um sistema completo de excelência desenvolvido por ele ao longo de mais de três décadas de atuação direta com empresas em todo o Brasil.</p>
 

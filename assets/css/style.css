@@ -702,6 +702,23 @@ html{ scrollbar-color:var(--steel) var(--ink); scrollbar-width:thin; }
 }
 .book__text .sect__title{ margin-bottom:0; }
 
+.book__langs{ margin:0 0 1.6rem; }
+.book__text .book__langs-tag{
+  margin:0 0 .7rem;
+  font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--halo);
+}
+.book__langs ul{ display:flex; flex-wrap:wrap; gap:.55rem; margin:0; padding:0; list-style:none; }
+.book__langs li{
+  display:inline-flex; align-items:center; gap:.55rem;
+  padding:.45rem .85rem .45rem .6rem; border-radius:999px;
+  border:1px solid rgba(111,160,255,.24); background:rgba(255,255,255,.04);
+  font-family:'Archivo',sans-serif; font-weight:600; font-size:.9rem; color:#fff;
+}
+.flag{
+  width:24px; height:16px; flex:none; border-radius:3px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16);
+}
+
 .book__sign{
   margin:1.7rem 0 0; padding-left:1.1rem;
   border-left:2px solid var(--brand-lit);
@@ -1052,6 +1069,10 @@ html{ scrollbar-color:var(--steel) var(--ink); scrollbar-width:thin; }
   .foot__grid{ grid-template-columns:1fr; }
   .hero__badge{ padding:1.1rem 1.2rem; }
   .hero__badge-num{ font-size:2.8rem; }
+  /* as três bandeiras numa linha só até 360px */
+  .book__langs ul{ gap:.4rem; }
+  .book__langs li{ gap:.45rem; padding:.4rem .6rem .4rem .45rem; font-size:.82rem; }
+  .flag{ width:21px; height:14px; }
 }
 
 /* =========================================================
