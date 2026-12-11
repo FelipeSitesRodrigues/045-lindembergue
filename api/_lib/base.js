@@ -95,7 +95,8 @@ export function cpfValido(valor) {
 }
 
 export const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']
-export const IDIOMAS = { pt: 'Português', en: 'Inglês', es: 'Espanhol' }
+// Livro físico só em português por enquanto (inglês e espanhol a partir de jan/2027)
+export const IDIOMAS = { pt: 'Português' }
 
 /** O que o navegador do comprador pode ver do pedido (quem tem o token). */
 export function pedidoPublico(p) {

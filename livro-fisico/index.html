@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar o livro físico Gestão de Excelência | Lindembergue Matos</title>
-<meta name="description" content="Compre o livro físico Gestão de Excelência, Metodologia ADVISER, de Lindembergue Matos, direto pelo site. Em português, inglês ou espanhol, com entrega para todo o Brasil. Pix ou cartão.">
+<meta name="description" content="Compre o livro físico Gestão de Excelência, Metodologia ADVISER, de Lindembergue Matos, direto pelo site. Em português, com frete grátis para todo o Brasil. Pix ou cartão.">
 <link rel="canonical" href="https://www.lindemberguematos.com.br/livro-fisico/">
 <meta property="og:type" content="product">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Livro físico Gestão de Excelência, de Lindembergue Matos">
-<meta property="og:description" content="Metodologia ADVISER em livro impresso. Português, inglês ou espanhol, com entrega para todo o Brasil.">
+<meta property="og:description" content="Metodologia ADVISER em livro impresso, em português, com frete grátis para todo o Brasil.">
 <meta property="og:url" content="https://www.lindemberguematos.com.br/livro-fisico/">
 <meta property="og:image" content="https://www.lindemberguematos.com.br/assets/img/og.jpg">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
@@ -28,7 +28,7 @@
   "alternativeHeadline": "Metodologia ADVISER, Sistema Integrado de Excelência Empresarial",
   "author": { "@type": "Person", "name": "Lindembergue Matos" },
   "isbn": "978-65-062795-4-7",
-  "inLanguage": ["pt-BR", "en", "es"],
+  "inLanguage": "pt-BR",
   "image": "https://www.lindemberguematos.com.br/assets/img/capa-livro.webp",
   "url": "https://www.lindemberguematos.com.br/livro-fisico/",
   "offers": {
@@ -108,7 +108,7 @@
           </div>
         </div>
         <ul class="produto__lista">
-          <li><svg class="ico" aria-hidden="true"><use href="#ico-livro"/></svg> Livro impresso, em português, inglês ou espanhol</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ico-livro"/></svg> <span>Livro impresso, em português<small>A partir de janeiro de 2027, também em inglês e espanhol</small></span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#ico-caminhao"/></svg> Frete grátis para todo o Brasil, enviado pelo autor</li>
           <li><svg class="ico" aria-hidden="true"><use href="#ico-cadeado"/></svg> Pagamento processado pelo Mercado Pago</li>
         </ul>
@@ -117,13 +117,8 @@
       <form id="form-compra" novalidate>
         <div class="cartao">
           <h2 class="cartao__titulo"><span>1</span> Seu livro</h2>
-          <fieldset class="idiomas" id="campo-idioma">
-            <legend>Idioma</legend>
-            <label class="idioma"><input type="radio" name="idioma" value="pt" checked><span><svg class="flag" aria-hidden="true"><use href="#flag-br"/></svg> Português</span></label>
-            <label class="idioma"><input type="radio" name="idioma" value="en"><span><svg class="flag" aria-hidden="true"><use href="#flag-us"/></svg> Inglês</span></label>
-            <label class="idioma"><input type="radio" name="idioma" value="es"><span><svg class="flag" aria-hidden="true"><use href="#flag-es"/></svg> Espanhol</span></label>
-          </fieldset>
-          <div class="campo" style="margin-top:1.1rem">
+          <input type="hidden" name="idioma" value="pt">
+          <div class="campo">
             <span class="rotulo" id="rot-qtd">Quantidade</span>
             <div class="qtd" role="group" aria-labelledby="rot-qtd">
               <button type="button" id="qtd-menos" aria-label="Diminuir quantidade" disabled>−</button>

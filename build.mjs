@@ -207,7 +207,7 @@ if (preco) {
   const reais = (preco / 100).toFixed(2)
   let h = readFileSync(arq, 'utf8')
   h = h.replace(/"price": "[\d.]+"/, `"price": "${reais}"`)
-    .replace(/R\$&nbsp;\d+,\d{2}/g, `R$&nbsp;${reais.replace('.', ',')}`)
+    .replace(/R\$&nbsp;\d+,\d{2}/g, () => `R$&nbsp;${reais.replace('.', ',')}`)
   writeFileSync(arq, h)
 }
 
