@@ -3,7 +3,7 @@
   const { reais, digitos, mascara, cpfValido, idiomas, api } = window.Loja
   const $ = (id) => document.getElementById(id)
   const form = $('form-compra')
-  const estado = { preco: 6452, frete: 0, qtd: 1, ativa: true }
+  const estado = { preco: 6799, frete: 0, qtd: 1, ativa: true }
 
   /* --- preço e frete atuais (o painel pode mudar) --- */
   api('/api/config').then((r) => {

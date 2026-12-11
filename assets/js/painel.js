@@ -182,7 +182,7 @@
     ok.textContent = ''; erro.textContent = ''
     const preco = paraCentavos(document.getElementById('cfg-preco').value)
     const frete = paraCentavos(document.getElementById('cfg-frete').value)
-    if (preco === null || preco < 100) { erro.textContent = 'Confira o preço (ex.: 64,52).'; return }
+    if (preco === null || preco < 100) { erro.textContent = 'Confira o preço (ex.: 67,99).'; return }
     if (frete === null) { erro.textContent = 'Confira o frete (ex.: 25,00 ou 0).'; return }
     const campos = { preco_centavos: preco, frete_centavos: frete, venda_ativa: document.getElementById('cfg-ativa').checked, atualizado_em: new Date().toISOString() }
     const { data: novo, error } = await db.from('config').update(campos).eq('id', 1).select('preco_centavos,frete_centavos,venda_ativa').single()
