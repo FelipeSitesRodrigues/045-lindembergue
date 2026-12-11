@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /painel/
+Disallow: /pedido/
+Disallow: /api/
 
 Sitemap: https://www.lindemberguematos.com.br/sitemap.xml

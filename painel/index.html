@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de pedidos | Livro Gestão de Excelência</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<meta name="theme-color" content="#050A18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/loja.css">
+<style>
+  .painel{ padding:2.4rem 0 4rem; }
+  .painel__topo{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+  .painel__topo h1{ font-size:1.8rem; }
+  .filtros{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.2rem; }
+  .filtro{ min-height:44px; padding:.5rem 1rem; border:1.5px solid #CBD3E3; border-radius:999px; background:#fff; font:inherit; font-weight:600; font-size:.92rem; cursor:pointer; }
+  .filtro[aria-pressed="true"]{ border-color:var(--brand); background:var(--brand); color:#fff; }
+  .lista{ display:grid; gap:1rem; }
+  .ped{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1.4rem; }
+  .ped h2{ font-size:1.15rem; margin-bottom:.3rem; }
+  .ped__meta{ color:var(--on-light-soft); font-size:.88rem; margin:0 0 .8rem; }
+  .ped__linha{ margin:.15rem 0; font-size:.95rem; }
+  .ped__linha a{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+  .ped__end{ background:var(--paper); border-radius:var(--r-sm); padding:.9rem 1rem; font-size:.95rem; line-height:1.55; margin:.8rem 0 0; white-space:pre-line; }
+  .etq{ display:inline-block; padding:.2rem .65rem; border-radius:999px; font-size:.78rem; font-weight:700; vertical-align:middle; margin-left:.4rem; }
+  .etq--pago{ background:#E6F6EE; color:#16714A; }
+  .etq--enviado{ background:#EEF2FB; color:var(--brand); }
+  .etq--espera{ background:#FFF4E0; color:#8A5300; }
+  .etq--outro{ background:#F1F1F1; color:#555; }
+  .ped__acoes{ display:grid; gap:.6rem; align-content:start; }
+  .ped__acoes .botao{ margin-top:0; min-height:50px; }
+  .vazio{ text-align:center; color:var(--on-light-soft); padding:2.5rem 1rem; }
+  .config .campos{ align-items:end; }
+  .chave{ display:flex; align-items:center; gap:.7rem; font-weight:600; min-height:50px; }
+  .chave input{ width:22px; height:22px; accent-color:var(--brand); }
+  .ok{ color:#16714A; font-weight:600; margin:.6rem 0 0; }
+  .ok:empty{ display:none; }
+  .sair{ background:none; border:0; color:var(--on-dark-soft); font:inherit; font-size:.92rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:760px){ .ped{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="loja">
+
+<header class="loja-head">
+  <div class="wrap loja-head__in">
+    <a class="brand" href="/" aria-label="Ir para o site">
+      <img src="/assets/img/logo.webp" width="620" height="413" alt="Empresarial ADVISER">
+    </a>
+    <button type="button" class="sair" id="sair" hidden>Sair do painel</button>
+  </div>
+</header>
+
+<main class="painel">
+  <div class="wrap" id="app">
+    <p class="carregando">Carregando...</p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="/assets/js/loja-comum.js"></script>
+<script src="/assets/js/painel.js"></script>
+</body>
+</html>

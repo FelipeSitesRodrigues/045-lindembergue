@@ -1,0 +1,6 @@
+{
+  "name": "045-lindembergue",
+  "private": true,
+  "type": "module",
+  "description": "Site estático + funções da loja do livro físico (Mercado Pago + Supabase). Sem dependências."
+}
