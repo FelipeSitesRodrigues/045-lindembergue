@@ -30,8 +30,8 @@ export async function POST(request) {
     await aplicarOrdem(ordem)
     return resposta(200)
   } catch (e) {
-    // Ordem que não existe nesta conta (404) não adianta repetir
-    if (e?.status === 404) return resposta(200)
+    // Ordem que não existe nesta conta (404) ou id inválido (400): não adianta repetir
+    if (e?.status === 404 || e?.status === 400) return resposta(200)
     console.error(`webhook ordem ${dataId}:`, e.message)
     return resposta(500)
   }
