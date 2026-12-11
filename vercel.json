@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(pedido|painel)/(.*)",
@@ -10,6 +15,10 @@
     },
     {
       "source": "/assets/js/(loja-comum|loja-compra|loja-pedido|painel).js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/assets/img/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]

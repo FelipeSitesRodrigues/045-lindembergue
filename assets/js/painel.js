@@ -9,6 +9,9 @@
   const data = (iso) => iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : ''
 
   let pedidos = []
+  let aba = 'pedidos'
+  let configAtual = null
+  const area = () => document.getElementById('aba')
   let filtro = 'enviar'
 
   /* ------------------------------------------------------------------ */
@@ -62,7 +65,9 @@
       return telaLogin('Este usuário não tem acesso ao painel.')
     }
     pedidos = p.data
-    desenhar(c.data)
+    configAtual = c.data
+    window.PainelSite.iniciar(db)
+    casca()
 
     // Rede de segurança do webhook: confere no Mercado Pago os pedidos ainda sem pagamento (últimos 3 dias)
     const recentes = pedidos.filter((x) => (x.status === 'aguardando' || x.status === 'em_analise') && x.mp_ordem_id &&
@@ -73,8 +78,27 @@
     ))).some(Boolean)
     if (mudou) {
       const { data } = await db.from('pedidos').select('*').order('numero', { ascending: false }).limit(500)
-      if (data) { pedidos = data; desenhar(c.data) }
+      if (data) { pedidos = data; if (aba === 'pedidos') desenhar(configAtual) }
     }
+  }
+
+  const ABAS = { pedidos: 'Pedidos do livro', textos: 'Textos do site', fotos: 'Fotos', contatos: 'Contatos e Google' }
+  function casca() {
+    app.innerHTML = `
+      <nav class="abas-painel" aria-label="Seções do painel">
+        ${Object.entries(ABAS).map(([k, n]) => `<button type="button" data-aba="${k}" aria-pressed="${k === aba}">${n}</button>`).join('')}
+      </nav>
+      <div id="aba"></div>`
+    app.querySelectorAll('[data-aba]').forEach((b) => b.addEventListener('click', () => {
+      aba = b.dataset.aba
+      app.querySelectorAll('[data-aba]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.aba === aba)))
+      abrirAba()
+    }))
+    abrirAba()
+  }
+  function abrirAba() {
+    if (aba === 'pedidos') desenhar(configAtual)
+    else window.PainelSite.abrir(aba, area())
   }
 
   const grupos = {
@@ -126,7 +150,7 @@
   function desenhar(config) {
     const contagem = Object.fromEntries(Object.entries(grupos).map(([k, g]) => [k, pedidos.filter(g.teste).length]))
     const lista = pedidos.filter(grupos[filtro].teste)
-    app.innerHTML = `
+    area().innerHTML = `
       <div class="painel__topo"><h1>Pedidos do livro físico</h1></div>
       <div class="filtros" role="group" aria-label="Filtrar pedidos">
         ${Object.entries(grupos).map(([k, g]) => `<button type="button" class="filtro" data-filtro="${k}" aria-pressed="${k === filtro}">${g.nome} (${contagem[k]})</button>`).join('')}
@@ -143,8 +167,8 @@
         </form>
       </section>`
 
-    app.querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('click', () => { filtro = b.dataset.filtro; desenhar(config) }))
-    app.querySelectorAll('.ped').forEach((el) => {
+    area().querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('click', () => { filtro = b.dataset.filtro; desenhar(config) }))
+    area().querySelectorAll('.ped').forEach((el) => {
       const p = pedidos.find((x) => x.numero === Number(el.dataset.numero))
       el.querySelectorAll('[data-acao]').forEach((b) => b.addEventListener('click', () => acao(b.dataset.acao, p, b, config)))
     })

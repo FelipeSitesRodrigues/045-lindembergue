@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de pedidos | Livro Gestão de Excelência</title>
+<title>Painel | Empresarial ADVISER</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <meta name="theme-color" content="#050A18">
@@ -40,7 +40,42 @@
   .ok{ color:#16714A; font-weight:600; margin:.6rem 0 0; }
   .ok:empty{ display:none; }
   .sair{ background:none; border:0; color:var(--on-dark-soft); font:inherit; font-size:.92rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
-  @media (max-width:760px){ .ped{ grid-template-columns:1fr; } }
+  .abas-painel{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.6rem; padding-bottom:1rem; border-bottom:1px solid var(--paper-2); }
+  .abas-painel button{ min-height:48px; padding:.6rem 1.2rem; border:1.5px solid #CBD3E3; border-radius:var(--r-sm); background:#fff; font:inherit; font-weight:700; font-size:.98rem; color:var(--on-light); cursor:pointer; }
+  .abas-painel button[aria-pressed="true"]{ background:var(--brand); border-color:var(--brand); color:#fff; }
+  .ajuda-ed p{ margin:0 0 .5rem; font-size:.95rem; color:var(--on-light-soft); }
+  .ajuda-ed strong{ color:var(--on-light); }
+  .ajuda-ed code{ background:var(--paper); padding:.1rem .35rem; border-radius:4px; }
+  .busca{ display:grid; gap:.35rem; margin-top:.8rem; font-weight:600; font-size:.9rem; }
+  .secao-ed{ margin-top:1rem; padding:0; }
+  .secao-ed summary{ cursor:pointer; padding:1.2rem 1.6rem; font-family:'Archivo',system-ui,sans-serif; font-weight:800; font-size:1.12rem; list-style-position:inside; }
+  .secao-ed summary small{ font-family:'Inter',system-ui,sans-serif; font-weight:500; font-size:.82rem; color:var(--on-light-soft); margin-left:.4rem; }
+  .secao-ed__campos{ display:grid; gap:1.1rem; padding:0 1.6rem 1.6rem; }
+  .ed{ display:grid; gap:.35rem; }
+  .ed label{ font-size:.82rem; font-weight:600; color:var(--on-light-soft); text-transform:uppercase; letter-spacing:.04em; }
+  .ed label small{ text-transform:none; letter-spacing:0; font-weight:400; }
+  .ed__txt{ resize:none; overflow:hidden; line-height:1.5; min-height:50px; }
+  .ed.is-pend .ed__txt{ border-color:#E0A100; background:#FFFBEF; }
+  .ed__pe{ display:flex; justify-content:space-between; gap:1rem; min-height:1.2rem; }
+  .ed__marca{ font-size:.8rem; color:#8A5300; font-weight:600; margin:0; }
+  .ed__voltar{ background:none; border:0; padding:0; font:inherit; font-size:.85rem; color:var(--brand); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .contatos-ed{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.2rem; }
+  .fotos-ed{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1rem; margin-top:1rem; }
+  .foto-ed{ display:grid; gap:.5rem; align-content:start; }
+  .foto-ed img{ width:100%; height:auto; max-height:320px; object-fit:contain; background:var(--paper); border-radius:8px; }
+  .foto-ed.is-pend{ outline:2px solid #E0A100; }
+  .foto-ed__nome{ font-weight:700; margin:0; }
+  .foto-ed .ajuda{ margin:0; }
+  .foto-ed__troca{ margin-top:.3rem; min-height:48px; cursor:pointer; }
+  .barra-pub{ position:sticky; bottom:0; z-index:50; background:var(--ink); color:var(--on-dark); box-shadow:0 -10px 30px -10px rgba(5,10,24,.5); }
+  .barra-pub[hidden]{ display:none; }
+  .barra-pub__in{ display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1rem; padding:.9rem 0; }
+  .barra-pub__txt{ flex:1 1 260px; margin:0; font-size:.95rem; }
+  .barra-pub__txt.is-ok{ color:#7EE2B0; font-weight:600; }
+  .barra-pub__txt.is-erro{ color:#FFB4B4; font-weight:600; }
+  .barra-pub .botao{ width:auto; margin:0; min-height:48px; padding:0 1.4rem; white-space:nowrap; }
+  .barra-pub .botao--claro{ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
+  @media (max-width:760px){ .ped{ grid-template-columns:1fr; } .contatos-ed{ grid-template-columns:1fr; } .secao-ed summary{ padding:1rem 1.1rem; } .secao-ed__campos{ padding:0 1.1rem 1.2rem; } .barra-pub .botao{ flex:1; padding:0 .8rem; font-size:.92rem; } }
 </style>
 </head>
 <body class="loja">
@@ -62,6 +97,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script src="/assets/js/loja-comum.js"></script>
+<script src="/assets/js/painel-site.js"></script>
 <script src="/assets/js/painel.js"></script>
 </body>
 </html>
